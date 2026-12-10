@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Figure, ReadMore, Reveal, SplitText } from "../ui/Primitives";
+import { ReadMore, Reveal, SplitText } from "../ui/Primitives";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -142,15 +142,15 @@ function Chapter({ chapter, index, total, chapters, onActive }) {
   }, [index, onActive]);
 
   return (
-    <li ref={ref} className="story-chapter relative lg:flex lg:min-h-[88vh] lg:items-center">
-      <div className="w-full py-12 lg:py-16">
+    <li ref={ref} className="story-chapter relative lg:flex lg:min-h-[42vh] lg:items-center">
+      <div className="w-full py-8 lg:py-10">
         {/* Phones have no sticky panel, so each chapter carries its own year
             and the range as it stood that year. */}
-        <div className="mb-6 lg:hidden">
-          <p className="font-display text-[4.5rem] font-bold leading-none tracking-[-0.04em] text-royal-700">
+        <div className="mb-5 lg:hidden">
+          <p className="font-display text-[3.5rem] font-bold leading-none tracking-[-0.04em] text-royal-700">
             {chapter.year}
           </p>
-          <Reveal className="mt-4 max-w-[18rem]">
+          <Reveal className="mt-3 max-w-[18rem]">
             <StoryRange chapters={chapters} reached={index} />
           </Reveal>
         </div>
@@ -163,31 +163,14 @@ function Chapter({ chapter, index, total, chapters, onActive }) {
           </p>
         </Reveal>
 
-        <SplitText as="h3" className="mt-4 block font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.022em] text-ink">
+        <SplitText as="h3" className="mt-3 block font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-[1.15] tracking-[-0.022em] text-ink">
           {chapter.title}
         </SplitText>
 
         <Reveal delay={140}>
-          <ReadMore mobileOnly className="mt-6 max-w-xl">
-            <p className="text-[1rem] leading-[1.75] text-ink-soft">{chapter.body}</p>
+          <ReadMore mobileOnly className="mt-4 max-w-xl">
+            <p className="text-[0.9375rem] leading-[1.7] text-ink-soft">{chapter.body}</p>
           </ReadMore>
-        </Reveal>
-
-        <Reveal delay={200} className="group mt-8">
-          <Figure
-            mask
-            src={chapter.image}
-            srcSet={chapter.imageSrcSet}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            alt={chapter.imageAlt}
-            position={chapter.imageFocus}
-            ratio="16 / 10"
-            className="rounded-xl"
-          >
-            <span className="absolute bottom-3 left-3 rounded-full bg-royal-950/80 px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white">
-              + {chapter.adds}
-            </span>
-          </Figure>
         </Reveal>
       </div>
     </li>

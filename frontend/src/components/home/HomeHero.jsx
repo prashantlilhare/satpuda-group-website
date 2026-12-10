@@ -77,14 +77,14 @@ export function HomeHero() {
         <span className="home-hero-mark">SATPUDA</span>
       </div>
 
-      <div className="home-hero-body shell relative z-10 grid w-full items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <div className="home-hero-body shell relative z-10 grid w-full items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         {/* ---------- headline ---------- */}
         <div className="home-hero-in">
           <p className="eyebrow" style={{ "--i": 0 }}>
             Satpuda Group · Balaghat · Since 1999
           </p>
 
-          <h1 className="home-hero-title mt-5 text-royal-950 sm:mt-6" style={{ "--i": 1 }}>
+          <h1 className="home-hero-title mt-3.5 text-royal-950 sm:mt-5" style={{ "--i": 1 }}>
             <span className="block">Building</span>
             <span className="home-hero-words">
               {(frame.previous === null || frame.previous === active
@@ -113,14 +113,14 @@ export function HomeHero() {
           </h1>
 
           <p
-            className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft max-sm:hidden sm:text-base lg:mt-[3svh]"
+            className="mt-3 max-w-md text-[0.875rem] leading-snug text-ink-soft sm:mt-4 sm:text-base lg:mt-[2.5svh]"
             style={{ "--i": 2 }}
           >
-            Four institutions on one campus in Balaghat — a CBSE school, an ITI,
+            Four institutions on one campus in Balaghat — school, ITI,
             teacher education and engineering.
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-3 sm:mt-8 lg:mt-[4svh]" style={{ "--i": 3 }}>
+          <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3 lg:mt-[3.5svh]" style={{ "--i": 3 }}>
             <Button to="/institutes/btech-polytechnic" variant="ember" size="compact">
               Explore institutions
             </Button>

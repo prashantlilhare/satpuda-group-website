@@ -12,8 +12,8 @@ import { stagger } from "../ui/stagger";
  */
 export function CTASection({
   eyebrow = "Admissions & enquiries",
-  title = "Talk to us about the right programme.",
-  body = "Whether it is school admission, a trade certificate, teacher training or an engineering degree — tell us where the student is today and we will explain the options.",
+  title = "Find the right programme.",
+  body = "School, ITI, teacher training or engineering — tell us where the student stands and we will explain the options.",
   primaryLabel = "Contact us",
   primaryTo = "/contact",
 }) {
@@ -55,22 +55,22 @@ export function CTASection({
       {/* the Satpuda range, drawn along the foot of the band */}
       <RidgeTrace progress={scrollYProgress} className="bottom-0 h-[clamp(2.25rem,5vw,4.25rem)]" />
 
-      <div className="shell section relative">
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
+      <div className="shell section-tight relative">
+        <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-12">
           <div>
             <Reveal>
               <Eyebrow>{eyebrow}</Eyebrow>
             </Reveal>
             <Reveal delay={stagger(1)}>
-              <SplitText as="h2" className="t-h2 mt-5 block max-w-xl text-white">{title}</SplitText>
+              <SplitText as="h2" className="t-h2 mt-3 block max-w-xl text-white">{title}</SplitText>
             </Reveal>
             <Reveal delay={stagger(2)}>
-              <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">
+              <p className="mt-4 max-w-lg text-[0.9375rem] leading-relaxed text-white/75">
                 {body}
               </p>
             </Reveal>
             <Reveal delay={stagger(3)}>
-              <div className="mt-9 flex flex-wrap gap-3.5">
+              <div className="mt-7 flex flex-wrap gap-3.5">
                 <Button to={primaryTo} variant="solidLight">
                   {primaryLabel}
                 </Button>
@@ -84,7 +84,7 @@ export function CTASection({
 
           <Reveal delay={stagger(2)}>
             <dl className="divide-y divide-white/15 border-t border-white/15">
-              <div className="group/row flex gap-4 py-5">
+              <div className="group/row flex gap-4 py-3.5">
                 <dt className="sr-only">Address</dt>
                 <MapPin aria-hidden="true" className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-ember-300 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:-rotate-6 group-hover/row:scale-125" />
                 <dd className="text-[0.9375rem] leading-relaxed text-white/75">
@@ -95,7 +95,7 @@ export function CTASection({
                   ))}
                 </dd>
               </div>
-              <div className="group/row flex gap-4 py-5">
+              <div className="group/row flex gap-4 py-3.5">
                 <dt className="sr-only">Phone</dt>
                 <Phone aria-hidden="true" className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-ember-300 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:-rotate-6 group-hover/row:scale-125" />
                 <dd className="flex flex-col gap-1">
@@ -110,7 +110,7 @@ export function CTASection({
                   ))}
                 </dd>
               </div>
-              <div className="group/row flex gap-4 py-5">
+              <div className="group/row flex gap-4 py-3.5">
                 <dt className="sr-only">Email</dt>
                 <Mail aria-hidden="true" className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-ember-300 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/row:-rotate-6 group-hover/row:scale-125" />
                 <dd>

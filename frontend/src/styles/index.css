@@ -67,14 +67,14 @@
   --spacing-gutter: clamp(1rem, 3vw, 2.5rem);
 
   /* --- Vertical rhythm -------------------------------------------
-   * Reduced spacing for a more compact, connected feel as requested.
+   * Compact spacing so sections flow tightly without dead air.
    */
-  --space-section: clamp(3rem, 2rem + 3vw, 5rem); /* standard band */
-  --space-section-tight: clamp(2rem, 1.5rem + 2vw, 3rem); /* minor band */
-  --space-strip: clamp(1.5rem, 1rem + 1vw, 2.5rem); /* facts/notice strip */
+  --space-section: clamp(2.25rem, 1.5rem + 2vw, 3.5rem); /* standard band */
+  --space-section-tight: clamp(1.75rem, 1.25rem + 1.25vw, 2.5rem); /* minor band */
+  --space-strip: clamp(1.25rem, 1rem + 0.75vw, 2rem); /* facts/notice strip */
 
   /* Gap from a section heading down to the content it introduces. */
-  --space-heading: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  --space-heading: clamp(1.25rem, 1rem + 1vw, 1.75rem);
 
   /* --- Fixed-header metrics ---------------------------------------
    * Single source of truth for the navbar's height. The header is
@@ -280,31 +280,31 @@
 
   .t-h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.875rem, 3.9vw, 3rem);
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
     font-weight: 600;
     font-variation-settings: "opsz" 72;
-    line-height: 1.08;
-    letter-spacing: -0.024em;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
   }
 
   .t-h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
     font-weight: 600;
     font-variation-settings: "opsz" 36;
-    line-height: 1.2;
+    line-height: 1.22;
     letter-spacing: -0.018em;
   }
 
   .t-lead {
-    font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
-    line-height: 1.6;
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+    line-height: 1.55;
     color: var(--color-ink-soft);
   }
 
   .t-body {
-    font-size: 1.0625rem;
-    line-height: 1.72;
+    font-size: 0.9375rem;
+    line-height: 1.65;
     color: var(--color-ink-soft);
   }
 
@@ -738,9 +738,14 @@
    Each row runs its own animation, so pausing one track leaves the other
    two drifting. Pure cascade: the moment the pointer leaves the row it picks
    up exactly where it stopped. */
-.gallery-row:hover .gallery-track,
 .gallery-row:focus-within .gallery-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .gallery-row:hover .gallery-track {
+    animation-play-state: paused;
+  }
 }
 
 .gallery-tile {
@@ -1072,7 +1077,7 @@
 .marquee-track {
   /* One loop = half the track (the list is rendered twice). Lower is faster;
      stated as a variable so the pace is tunable from one place. */
-  --marquee-duration: 22s;
+  --marquee-duration: 18s;
   animation: marquee-x var(--marquee-duration) linear infinite;
 }
 
@@ -1105,10 +1110,15 @@
 }
 
 /* Pointing at a row stops it, so a card can be read. */
-.placement-row:hover .placement-track,
 .placement-row:focus-within .placement-track,
 .placement-row[data-paused] .placement-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .placement-row:hover .placement-track {
+    animation-play-state: paused;
+  }
 }
 
 /* No drift under reduced motion: the row scrolls by hand instead. */
@@ -1159,10 +1169,15 @@
   animation: marquee-x var(--iti-duration, 50s) linear infinite;
 }
 
-.iti-row:hover .iti-track,
 .iti-row:focus-within .iti-track,
 .iti-row[data-paused] .iti-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .iti-row:hover .iti-track {
+    animation-play-state: paused;
+  }
 }
 
 .iti-chip-slot {
@@ -1296,14 +1311,14 @@
 
 @media (min-width: 640px) {
   .itin-row {
-    --itin-gap: 1.25rem;
+    --itin-gap: 1rem;
   }
 }
 
 .itin-track {
   display: flex;
   width: max-content;
-  animation: marquee-x var(--itin-duration, 110s) linear infinite;
+  animation: marquee-x var(--itin-duration, 70s) linear infinite;
 }
 
 .itin-group {
@@ -1315,10 +1330,15 @@
   list-style: none;
 }
 
-.itin-row:hover .itin-track,
 .itin-row:focus-within .itin-track,
 .itin-row[data-paused] .itin-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .itin-row:hover .itin-track {
+    animation-play-state: paused;
+  }
 }
 
 .itin-row:focus-within {
@@ -2318,7 +2338,7 @@
    ============================================================ */
 
 .campus-track {
-  height: 240svh;
+  height: 160svh;
 }
 
 .campus-stage {
@@ -2337,7 +2357,7 @@
 
 @media (min-width: 1024px) {
   .campus-track {
-    height: 280svh;
+    height: 185svh;
   }
   .campus-stage {
     --campus-cx: 32%;
@@ -2532,22 +2552,21 @@
 .home-hero {
   display: flex;
   align-items: center;
-  min-height: 60vh;
-  min-height: 60svh;
+  min-height: clamp(20rem, 48svh, 27rem);
 }
 
 .home-hero-body {
-  padding-top: 2.5rem;
-  padding-bottom: calc(clamp(2rem, 6vw, 5.5rem) + 2.5rem);
+  padding-top: 1.5rem;
+  padding-bottom: calc(clamp(2rem, 6vw, 5.5rem) + 1.5rem);
 }
 
 @media (min-width: 640px) {
   .home-hero {
-    min-height: 72svh;
+    min-height: 68svh;
   }
   .home-hero-body {
-    padding-top: 3.5rem;
-    padding-bottom: calc(clamp(2rem, 6vw, 5.5rem) + 4rem);
+    padding-top: 3rem;
+    padding-bottom: calc(clamp(2rem, 6vw, 5.5rem) + 3.25rem);
   }
 }
 
@@ -2598,22 +2617,22 @@
 
 .home-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 10.4vw, 4.5rem);
+  font-size: clamp(1.95rem, 8.2vw, 3.25rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 
 @media (min-width: 640px) {
   .home-hero-title {
-    font-size: clamp(3.5rem, 9vw, 5.5rem);
+    font-size: clamp(2.75rem, 7vw, 4.25rem);
     line-height: 0.98;
   }
 }
 
 @media (min-width: 1024px) {
   .home-hero-title {
-    font-size: clamp(3.25rem, min(4.9vw, 11.5svh), 5.5rem);
+    font-size: clamp(2.85rem, min(4.3vw, 10svh), 4.25rem);
   }
 }
 
@@ -2962,10 +2981,14 @@
   border-color: var(--color-royal-200);
   transform: translateY(-2px);
 }
-.recruit-row:hover .recruit-track,
 .recruit-row:focus-within .recruit-track,
 .recruit-row[data-paused] .recruit-track {
   animation-play-state: paused;
+}
+@media (hover: hover) {
+  .recruit-row:hover .recruit-track {
+    animation-play-state: paused;
+  }
 }
 @media (min-width: 640px) {
   .recruit-tile {

@@ -12,7 +12,7 @@ import { setLenis } from "../../lib/smoothScroll";
  * only changes how the scroll position eases toward its target.
  *
  * Settings are tuned for "premium and subtle", not for a heavy glide: a short
- * ~0.9s ease, an unchanged 1:1 wheel distance, and **native touch scrolling**
+ * ~0.5s ease, an unchanged 1:1 wheel distance, and **native touch scrolling**
  * on phones, where smoothing fights the platform and feels laggy.
  *
  * Opted out entirely under `prefers-reduced-motion`, and anything marked
@@ -27,7 +27,7 @@ export function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      duration: 0.9,
+      duration: 0.5,
       easing: (t) => 1 - Math.pow(1 - t, 3), // easeOutCubic — settles, never floats
       wheelMultiplier: 1,
       touchMultiplier: 1.6,

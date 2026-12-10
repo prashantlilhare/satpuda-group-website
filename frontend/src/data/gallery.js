@@ -132,7 +132,7 @@ const rowThree = [
  * and deliberately unequal between rows so the three never lock into step.
  */
 export const galleryRows = [
-  { id: "one", direction: "right", drift: "68s", frames: rowOne },
-  { id: "two", direction: "left", drift: "58s", frames: rowTwo },
-  { id: "three", direction: "right", drift: "76s", frames: rowThree },
+  { id: "one", direction: "right", drift: "38s", frames: rowOne },
+  { id: "two", direction: "left", drift: "34s", frames: rowTwo },
+  { id: "three", direction: "right", drift: "42s", frames: rowThree },
 ];

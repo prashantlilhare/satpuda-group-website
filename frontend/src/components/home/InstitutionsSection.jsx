@@ -110,7 +110,7 @@ function StripBand() {
     <div
       ref={ref}
       data-visible={visible}
-      className="inst-band section-body hidden h-[34rem] gap-2 lg:flex xl:h-[36rem]"
+      className="inst-band section-body hidden h-[32rem] gap-2 lg:flex xl:h-[34rem]"
     >
       {institutions.map((item, i) => (
         <Strip
@@ -144,7 +144,7 @@ function StackCard({ item, index }) {
     >
       <Link
         to={item.to}
-        className="group on-dark relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden bg-royal-950 shadow-[0_-18px_40px_-24px_rgba(12,21,41,0.55)] sm:min-h-[30rem]"
+        className="group on-dark relative isolate flex min-h-[23rem] flex-col justify-end overflow-hidden bg-royal-950 shadow-[0_-18px_40px_-24px_rgba(12,21,41,0.55)] sm:min-h-[26rem]"
       >
         <img
           src={item.image}
@@ -190,8 +190,8 @@ export function InstitutionsSection() {
       <div className="shell">
         <SectionHeading
           eyebrow="Our institutions"
-          title="One group. Four distinct routes through education."
-          lead="Each institution is built for a different stage and a different kind of learner — but they share a campus, a trust and a standard."
+          title="Four routes through education."
+          lead="School, ITI, teacher education and engineering — sharing one campus and standard."
         />
 
         <StripBand />

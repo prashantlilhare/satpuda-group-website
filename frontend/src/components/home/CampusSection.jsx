@@ -193,8 +193,8 @@ export function CampusSection() {
       <div className="shell">
         <SectionHeading
           eyebrow="Campus & education experience"
-          title="Ten acres that are actually used."
-          lead="Laboratories, libraries, workshop sheds, a seminar hall and sports grounds — the parts of a campus that only matter if they are open and busy."
+          title="Ten acres built for practice."
+          lead="Laboratories, libraries, workshops, seminar halls and sports grounds — open and in daily use."
         />
       </div>
 

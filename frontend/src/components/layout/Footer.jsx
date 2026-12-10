@@ -14,7 +14,7 @@ function Column({ title, children, className = "" }) {
       <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.17em] text-ember-300">
         {title}
       </h3>
-      <div className="mt-4 sm:mt-6">{children}</div>
+      <div className="mt-2.5 sm:mt-3.5">{children}</div>
     </div>
   );
 }
@@ -24,7 +24,7 @@ function FooterLink({ to, children }) {
     <li>
       <Link
         to={to}
-        className="link-underline inline-block py-1.5 text-[0.9375rem] text-white/65 transition-[color,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1 hover:text-white"
+        className="link-underline inline-block py-1 text-[0.875rem] text-white/65 transition-[color,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1 hover:text-white"
       >
         {children}
       </Link>
@@ -42,7 +42,7 @@ function StoreBadge({ store }) {
       height={store.height}
       loading="lazy"
       decoding="async"
-      className="h-11 w-auto"
+      className="h-9 w-auto"
     />
   );
   return store.href ? (
@@ -58,13 +58,13 @@ function StoreBadge({ store }) {
 function DirectoryRow({ item }) {
   const name = (
     <>
-      <span className="block text-[0.875rem] font-medium leading-snug text-white/85">{item.name}</span>
-      <span className="block text-[0.75rem] leading-snug text-white/50">{item.place}</span>
+      <span className="block text-[0.8125rem] font-medium leading-snug text-white/85">{item.name}</span>
+      <span className="block text-[0.6875rem] leading-snug text-white/50">{item.place}</span>
     </>
   );
   const linkClass = "group/name block min-w-0 transition-colors hover:[&>span:first-child]:text-white";
   return (
-    <li className="flex items-start justify-between gap-4 border-b border-white/8 py-2.5">
+    <li className="flex items-start justify-between gap-3 border-b border-white/8 py-1.5">
       {item.to ? (
         <Link to={item.to} className={linkClass}>
           {name}
@@ -79,7 +79,7 @@ function DirectoryRow({ item }) {
       )}
       <a
         href={item.phone.href}
-        className="shrink-0 pt-px text-[0.8125rem] tabular-nums text-ember-300 transition-colors hover:text-white"
+        className="shrink-0 pt-px text-[0.75rem] tabular-nums text-ember-300 transition-colors hover:text-white"
       >
         {item.phone.label}
       </a>
@@ -98,14 +98,14 @@ function JobSahiBand() {
 
   return (
     <div className="border-t border-white/10">
-      <div className="shell grid gap-12 py-12 sm:py-14 lg:grid-cols-[19rem_1fr] lg:gap-16">
+      <div className="shell grid gap-8 py-7 sm:py-9 lg:grid-cols-[17.5rem_1fr] lg:gap-10">
         {/* --- JobSahi --- */}
         <div>
           <a
             href={jobSahi.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="block w-fit rounded-xl bg-white p-3 transition-transform duration-300 ease-out hover:-translate-y-0.5"
+            className="block w-fit rounded-xl bg-white p-2.5 transition-transform duration-300 ease-out hover:-translate-y-0.5"
           >
             <img
               src={jobSahi.logo}
@@ -114,42 +114,42 @@ function JobSahiBand() {
               height="231"
               loading="lazy"
               decoding="async"
-              className="h-24 w-auto"
+              className="h-16 w-auto"
             />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
-          <h3 className="mt-6 text-[0.6875rem] font-semibold uppercase tracking-[0.17em] text-ember-300">
+          <h3 className="mt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.17em] text-ember-300">
             Satpuda Group's placement app
           </h3>
           <a
             href={jobSahi.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-2.5 inline-flex items-center gap-1.5 font-display text-xl font-semibold text-white"
+            className="group mt-1.5 inline-flex items-center gap-1.5 font-display text-lg font-semibold text-white"
           >
             {jobSahi.display}
             <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-white/60 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
-          <p className="mt-2 text-[0.875rem] leading-relaxed text-white/60">
-            For technical job seekers — {jobSahi.registered} candidates already registered.
+          <p className="mt-1.5 text-[0.8125rem] leading-snug text-white/60">
+            For technical job seekers — {jobSahi.registered} candidates registered.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             {jobSahi.stores.map((st) => (
               <StoreBadge key={st.label} store={st} />
             ))}
           </div>
 
-          <div className="mt-8 rounded-lg border border-white/12 p-4">
+          <div className="mt-4 rounded-lg border border-white/12 p-3">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-white">
               Free career counselling
             </p>
-            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
               {jobSahi.counselling.map((p) => (
                 <a
                   key={p.href}
                   href={p.href}
-                  className="link-underline text-[0.9375rem] tabular-nums text-white/75 transition-colors hover:text-white"
+                  className="link-underline text-[0.875rem] tabular-nums text-white/75 transition-colors hover:text-white"
                 >
                   {p.label}
                 </a>
@@ -166,14 +166,14 @@ function JobSahiBand() {
           {instituteDirectory.map((g, gi) => {
             const folded = gi > 0 && !allItis;
             return (
-              <div key={g.group} className="mt-6">
-                <p className="text-[0.8125rem] font-semibold text-white/60">
+              <div key={g.group} className="mt-3.5">
+                <p className="text-[0.75rem] font-semibold text-white/60">
                   {g.group}
                   <span className="ml-2 font-normal text-white/40">{g.items.length}</span>
                 </p>
                 <ul
                   id={`dir-${gi}`}
-                  className={`mt-2 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3 ${folded ? "max-sm:hidden" : ""}`}
+                  className={`mt-1.5 grid gap-x-6 sm:grid-cols-2 xl:grid-cols-3 ${folded ? "max-sm:hidden" : ""}`}
                 >
                   {g.items.map((item) => (
                     <DirectoryRow key={`${item.name}-${item.place}`} item={item} />
@@ -204,32 +204,31 @@ export function Footer() {
 
   return (
     <footer className="on-dark bg-royal-950 text-white">
-      <div className="shell section-tight">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 sm:gap-y-14 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.4fr] lg:gap-10">
+      <div className="shell py-8 sm:py-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-10 sm:gap-y-8 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.4fr] lg:gap-8">
           {/* --- brand --- */}
           <div className="col-span-2 max-w-sm lg:col-span-1">
-            <Link to="/" className="inline-flex items-center gap-3.5" aria-label={`${site.name} — home`}>
-              <img src={logo} alt="" width="512" height="512" loading="lazy" decoding="async" className="h-14 w-14" />
+            <Link to="/" className="inline-flex items-center gap-3" aria-label={`${site.name} — home`}>
+              <img src={logo} alt="" width="512" height="512" loading="lazy" decoding="async" className="h-12 w-12" />
               <span className="flex flex-col leading-none">
                 <span
-                  className="font-display text-xl font-semibold tracking-[-0.022em] text-white"
+                  className="font-display text-lg font-semibold tracking-[-0.022em] text-white"
                   style={{ fontVariationSettings: '"opsz" 36' }}
                 >
                   Satpuda Group
                 </span>
-                <span className="mt-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.17em] text-white/60">
+                <span className="mt-1 text-[0.625rem] font-semibold uppercase tracking-[0.17em] text-white/60">
                   Balaghat · Madhya Pradesh
                 </span>
               </span>
             </Link>
 
-            <p className="mt-7 text-[0.9375rem] leading-relaxed text-white/60">
-              A family of institutions spanning school education, vocational trades, teacher
-              education and engineering — run by {site.trust}, Balaghat.
+            <p className="mt-4 text-[0.875rem] leading-relaxed text-white/60">
+              School, ITI, teacher education and engineering — run by {site.trust}, Balaghat.
             </p>
 
-            <p className="motto mt-7 text-lg text-ember-300">{site.motto}</p>
-            <p className="mt-1.5 text-[0.8125rem] italic text-white/60">
+            <p className="motto mt-4 text-base text-ember-300">{site.motto}</p>
+            <p className="mt-1 text-[0.75rem] italic text-white/60">
               “{site.mottoMeaning}”
             </p>
           </div>
@@ -275,14 +274,14 @@ export function Footer() {
                 </p>
               </div>
 
-              <div className="mt-5 flex gap-3.5">
+              <div className="mt-3.5 flex gap-3">
                 <Phone aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ember-400" />
-                <span className="flex flex-col gap-1.5">
+                <span className="flex flex-col gap-1">
                   {contact.phones.map((p) => (
                     <a
                       key={p.href}
                       href={p.href}
-                      className="link-underline text-[0.9375rem] text-white/60 transition-colors hover:text-white"
+                      className="link-underline text-[0.875rem] text-white/60 transition-colors hover:text-white"
                     >
                       {p.label}
                     </a>
@@ -290,11 +289,11 @@ export function Footer() {
                 </span>
               </div>
 
-              <div className="mt-5 flex gap-3.5">
+              <div className="mt-3.5 flex gap-3">
                 <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ember-400" />
                 <a
                   href={`mailto:${contact.email}`}
-                  className="link-underline text-[0.9375rem] text-white/60 transition-colors hover:text-white [overflow-wrap:anywhere]"
+                  className="link-underline text-[0.875rem] text-white/60 transition-colors hover:text-white [overflow-wrap:anywhere]"
                 >
                   {contact.email}
                 </a>
@@ -302,7 +301,7 @@ export function Footer() {
             </address>
 
             {socials.length > 0 && (
-              <div className="mt-8 flex gap-2.5">
+              <div className="mt-5 flex gap-2.5">
                 {socials.map((s) => {
                   const Icon = ICONS[s.icon];
                   return (
@@ -329,7 +328,7 @@ export function Footer() {
 
       {/* --- bottom bar --- */}
       <div className="border-t border-white/10">
-        <div className="shell flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="shell flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[0.8125rem] text-white/60">
             © {year} {site.name}. All rights reserved.
           </p>
