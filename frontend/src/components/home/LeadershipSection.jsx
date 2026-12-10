@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Compass } from "lucide-react";
 import { Eyebrow } from "../ui/Primitives";
 import { leadershipCards } from "../../data/leadership";
@@ -14,9 +14,11 @@ export function LeadershipSection() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const onScreen = useInView(containerRef);
+  const still = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(
     typeof window !== "undefined" ? window.innerWidth >= 1024 : true
   );
+  const pinnedDesktop = isDesktop && !still;
 
   // Responsive desktop detection
   useEffect(() => {
@@ -27,20 +29,12 @@ export function LeadershipSection() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Desktop vertical-to-horizontal pinned scroll logic.
-  //
-  // The track does not jump to where the scroll says it should be; it chases
-  // that point, closing FOLLOW of the gap every frame. A wheel notch moves the
-  // page in one step, and this is what turns that step into a glide. The
-  // transform and the progress bar are written straight to the DOM rather
-  // than through state, so the glide never waits on a React render — only the
-  // active card, which changes a handful of times, goes through state.
+  // Keep the track in sync with scroll without a second easing loop, and only
+  // observe scroll while the pinned section is visible.
   useEffect(() => {
-    if (!isDesktop) return;
-    const FOLLOW = 0.16;
+    if (!pinnedDesktop || !onScreen) return;
     let frame = 0;
     let target = 0;
-    let shown = null;
 
     const measure = () => {
       const container = containerRef.current;
@@ -54,38 +48,29 @@ export function LeadershipSection() {
       target = Math.max(0, Math.min(1, scrolled / totalTravel));
     };
 
-    const paint = (p) => {
+    const update = () => {
+      frame = 0;
+      measure();
       const track = trackRef.current;
       if (track) {
         const maxTranslate = Math.max(0, track.scrollWidth - window.innerWidth + 96);
-        track.style.transform = `translate3d(${-p * maxTranslate}px, 0, 0)`;
+        track.style.transform = `translate3d(${-target * maxTranslate}px, 0, 0)`;
       }
       if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${Math.max(0.08, p)})`;
+        barRef.current.style.transform = `scaleX(${Math.max(0.08, target)})`;
       }
-      setActiveIndex(
-        Math.min(
-          leadershipCards.length - 1,
-          Math.floor(p * leadershipCards.length + 0.15)
-        )
+      const nextIndex = Math.min(
+        leadershipCards.length - 1,
+        Math.floor(target * leadershipCards.length + 0.15),
       );
-    };
-
-    const onScroll = () => {
-      frame = 0;
-      measure();
-      if (shown === null) shown = target;
-      const gap = target - shown;
-      shown = Math.abs(gap) < 0.0005 ? target : shown + gap * FOLLOW;
-      paint(shown);
-      if (shown !== target) frame = requestAnimationFrame(onScroll);
+      setActiveIndex((current) => current === nextIndex ? current : nextIndex);
     };
 
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(onScroll);
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    onScroll();
+    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
 
@@ -94,7 +79,7 @@ export function LeadershipSection() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [isDesktop]);
+  }, [pinnedDesktop, onScreen]);
 
   // Mobile autoplay: the cards step on their own every 1.5s, so the section
   // reads as a moving carousel without a swipe. Any touch on the track parks
@@ -114,8 +99,7 @@ export function LeadershipSection() {
   useEffect(() => {
     // Only while the section is on screen — off it, each step would still
     // fire a smooth scroll and a re-render for nobody to see.
-    if (isDesktop || mobilePaused || !onScreen) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (pinnedDesktop || mobilePaused || !onScreen || still) return;
 
     const timer = setTimeout(() => {
       const el = mobileTrackRef.current;
@@ -126,7 +110,7 @@ export function LeadershipSection() {
     }, 1500);
 
     return () => clearTimeout(timer);
-  }, [isDesktop, mobilePaused, activeIndex, onScreen]);
+  }, [pinnedDesktop, mobilePaused, activeIndex, onScreen, still]);
 
   // Mobile horizontal scroll tracking
   const handleMobileScroll = () => {
@@ -144,7 +128,8 @@ export function LeadershipSection() {
 
   // Click to jump to specific card
   const scrollToCard = (index) => {
-    if (isDesktop) {
+    const behavior = still ? "auto" : "smooth";
+    if (pinnedDesktop) {
       const container = containerRef.current;
       const sticky = stickyRef.current;
       if (!container || !sticky) return;
@@ -153,12 +138,12 @@ export function LeadershipSection() {
       const containerTop =
         container.getBoundingClientRect().top + window.scrollY;
       const targetY = containerTop + targetProgress * totalTravel;
-      window.scrollTo({ top: targetY, behavior: "smooth" });
+      window.scrollTo({ top: targetY, behavior });
     } else {
       const el = mobileTrackRef.current;
       if (!el) return;
       const cardWidth = el.scrollWidth / leadershipCards.length;
-      el.scrollTo({ left: index * cardWidth, behavior: "smooth" });
+      el.scrollTo({ left: index * cardWidth, behavior });
     }
   };
 
@@ -177,27 +162,27 @@ export function LeadershipSection() {
       ref={containerRef}
       className="relative bg-paper-dim text-ink"
       style={
-        isDesktop
-          ? { height: `${(leadershipCards.length - 1) * 60 + 130}vh` }
+        pinnedDesktop
+          ? { height: `${(leadershipCards.length - 1) * 45 + 115}vh` }
           : undefined
       }
     >
-      {isDesktop ? (
+      {pinnedDesktop ? (
         /* ================= DESKTOP PINNED HORIZONTAL VIEW ================= */
         <div
           ref={stickyRef}
-          className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-10 lg:py-12 bg-paper-dim"
+          className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-8 lg:py-10 bg-paper-dim"
         >
           {/* Header Row */}
           <div className="shell w-full shrink-0">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-stone-line pb-6">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-stone-line pb-4">
               <div>
                 <Eyebrow>Leadership</Eyebrow>
-                <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.015em] text-ink sm:text-3xl lg:text-4xl">
-                  The people accountable for it.
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.015em] text-ink sm:text-3xl">
+                  The people accountable.
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm lg:text-base text-ink-mute">
-                  The governing board of Satpuda Group — the members who set its direction, and what each of them is answerable for.
+                <p className="mt-1.5 max-w-xl text-sm text-ink-mute">
+                  The governing board of Satpuda Group and what each member oversees.
                 </p>
               </div>
 
@@ -213,25 +198,25 @@ export function LeadershipSection() {
           <div className="relative w-full overflow-hidden my-auto py-2">
             <div
               ref={trackRef}
-              className="flex gap-8 pl-8 sm:pl-16 lg:pl-24 pr-24 will-change-transform"
+              className="flex gap-6 pl-8 sm:pl-16 lg:pl-20 pr-20 will-change-transform"
             >
               {leadershipCards.map((card, i) => (
                 <article
                   key={card.id}
-                  className={`group relative flex flex-col justify-between rounded-2xl border bg-white p-7 lg:p-8 shadow-xs transition-all duration-300 shrink-0 w-[480px] sm:w-[580px] lg:w-[650px] xl:w-[700px] min-h-[440px] ${
+                  className={`group relative flex flex-col justify-between rounded-2xl border bg-white p-5 lg:p-6 shadow-xs transition-all duration-300 shrink-0 w-[360px] sm:w-[420px] lg:w-[460px] xl:w-[490px] min-h-[290px] ${
                     i === activeIndex
                       ? "border-ember-500/40 shadow-md ring-1 ring-ember-500/20"
                       : "border-stone-line hover:border-stone-line/80 hover:shadow-sm"
                   }`}
                 >
                   {/* Subtle watermark */}
-                  <span className="pointer-events-none absolute right-6 bottom-4 select-none font-display text-8xl font-black text-stone-100/90">
+                  <span className="pointer-events-none absolute right-5 bottom-3 select-none font-display text-6xl lg:text-7xl font-black text-stone-100/90">
                     {card.num}
                   </span>
 
                   {/* Top Badge & Number */}
                   <div className="relative z-10 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-ember-200 bg-ember-50/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.13em] text-ember-600">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-ember-200 bg-ember-50/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ember-600">
                       <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
                       {card.category}
                     </span>
@@ -241,9 +226,9 @@ export function LeadershipSection() {
                   </div>
 
                   {/* Main Content: Two Columns */}
-                  <div className="relative z-10 mt-6 flex flex-col sm:flex-row gap-6 sm:gap-7 items-start">
+                  <div className="relative z-10 mt-4 flex flex-col sm:flex-row gap-5 items-start">
                     {/* Leader Portrait container */}
-                    <div className="relative h-48 w-36 sm:h-56 sm:w-44 lg:h-60 lg:w-48 shrink-0 overflow-hidden rounded-xl border border-stone-line bg-royal-900/5 shadow-xs">
+                    {/* <div className="relative h-48 w-36 sm:h-56 sm:w-44 lg:h-60 lg:w-48 shrink-0 overflow-hidden rounded-xl border border-stone-line bg-royal-900/5 shadow-xs">
                       {card.portrait ? (
                         <img
                           src={card.portrait}
@@ -262,12 +247,12 @@ export function LeadershipSection() {
                           {card.initials}
                         </span>
                       </div>
-                    </div>
+                    </div> */}
 
                     {/* Details Column */}
                     <div className="min-w-0 flex-1">
                       <blockquote>
-                        <p className="font-display text-[1.125rem] sm:text-[1.25rem] leading-[1.35] tracking-[-0.018em] text-ink">
+                        <p className="font-display text-[1rem] sm:text-[1.125rem] leading-[1.35] tracking-[-0.018em] text-ink">
                           <span aria-hidden="true" className="text-ember-500">
                             “
                           </span>
@@ -278,18 +263,18 @@ export function LeadershipSection() {
                         </p>
                       </blockquote>
 
-                      <div className="mt-4 border-t border-stone-line pt-4">
-                        <h3 className="font-display text-[1.125rem] font-semibold tracking-[-0.015em] text-ink">
+                      <div className="mt-3 border-t border-stone-line pt-3">
+                        <h3 className="font-display text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink">
                           {card.name}
                         </h3>
-                        <p className="mt-1 text-[0.8125rem] font-semibold uppercase tracking-[0.13em] text-ember-600">
+                        <p className="mt-0.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ember-600">
                           {card.role}{" "}
                           <span className="text-stone-300">·</span>{" "}
                           <span className="font-normal normal-case text-ink-mute">
                             {card.institution}
                           </span>
                         </p>
-                        <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-mute">
+                        <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-ink-mute">
                           {card.description}
                         </p>
                       </div>
@@ -297,11 +282,11 @@ export function LeadershipSection() {
                   </div>
 
                   {/* Bottom Tags */}
-                  <div className="relative z-10 mt-6 border-t border-stone-line pt-4 flex flex-wrap gap-2">
+                  <div className="relative z-10 mt-4 border-t border-stone-line pt-3 flex flex-wrap gap-1.5">
                     {card.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-stone-line bg-paper-dim px-2.5 py-1 text-[11px] font-medium text-ink-mute"
+                        className="rounded-md border border-stone-line bg-paper-dim px-2 py-0.5 text-[11px] font-medium text-ink-mute"
                       >
                         {tag}
                       </span>
@@ -314,7 +299,7 @@ export function LeadershipSection() {
 
           {/* Bottom Bar Controls & Progress */}
           <div className="shell w-full shrink-0">
-            <div className="flex items-center justify-between border-t border-stone-line pt-5">
+            <div className="flex items-center justify-between border-t border-stone-line pt-4">
               {/* Active Counter */}
               <div className="flex items-baseline gap-2">
                 <span className="font-display text-2xl font-bold text-ink">
@@ -361,14 +346,14 @@ export function LeadershipSection() {
         </div>
       ) : (
         /* ================= MOBILE / TABLET SWIPE VIEW ================= */
-        <div className="section shell">
-          <div className="mb-[var(--space-heading)]">
+        <div className="py-7 sm:py-9 shell">
+          <div className="mb-4 sm:mb-5">
             <Eyebrow>Leadership</Eyebrow>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.015em] text-ink sm:text-3xl">
-              The people accountable for it.
+            <h2 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">
+              The people accountable.
             </h2>
-            <p className="mt-2 text-sm text-ink-mute">
-              Swipe horizontally to meet the governing board behind Satpuda's school, vocational, teacher training and engineering institutions.
+            <p className="mt-1.5 text-xs sm:text-sm text-ink-mute leading-snug">
+              Swipe to meet Satpuda Group's governing board.
             </p>
           </div>
 
@@ -378,16 +363,16 @@ export function LeadershipSection() {
             onScroll={handleMobileScroll}
             onTouchStart={holdAutoplay}
             onTouchMove={holdAutoplay}
-            className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 scrollbar-none"
+            className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2.5 scrollbar-none"
           >
             {leadershipCards.map((card) => (
               <article
                 key={card.id}
-                className="relative snap-center shrink-0 w-[74vw] max-w-[300px] rounded-xl border border-stone-line bg-white p-4 shadow-xs flex flex-col"
+                className="relative snap-center shrink-0 w-[78vw] max-w-[300px] rounded-xl border border-stone-line bg-white p-3.5 shadow-xs flex flex-col"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="rounded-full border border-ember-200 bg-ember-50 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ember-600">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="rounded-full border border-ember-200 bg-ember-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ember-600">
                       {card.category}
                     </span>
                     <span className="font-display text-xs font-semibold text-ink-mute">
@@ -395,42 +380,25 @@ export function LeadershipSection() {
                     </span>
                   </div>
 
-                  <div className="flex gap-3 items-center">
-                    <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-xl border border-stone-line bg-royal-900/5">
-                      {card.portrait ? (
-                        <img
-                          src={card.portrait}
-                          alt={card.portraitAlt}
-                          className="h-full w-full object-cover object-top"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-royal-100 text-lg font-bold text-royal-700">
-                          {card.initials}
-                        </div>
-                      )}
-                    </div>
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-ink leading-tight">
-                        {card.name}
-                      </h3>
-                      <p className="text-[11px] font-semibold uppercase text-ember-600 mt-0.5">
-                        {card.role}
-                      </p>
-                      <p className="text-[10px] text-ink-mute">
-                        {card.institution}
-                      </p>
-                    </div>
+                  <div>
+                    <h3 className="font-display text-sm font-semibold text-ink leading-tight">
+                      {card.name}
+                    </h3>
+                    <p className="text-[11px] font-semibold uppercase text-ember-600 mt-0.5">
+                      {card.role}
+                    </p>
+                    <p className="text-[10px] text-ink-mute leading-tight">
+                      {card.institution}
+                    </p>
                   </div>
 
-                  <blockquote className="mt-3 border-l-2 border-ember-500 pl-3">
-                    <p className="line-clamp-4 font-display text-xs italic text-ink leading-relaxed">
+                  <blockquote className="mt-2 border-l-2 border-ember-500 pl-2.5">
+                    <p className="line-clamp-3 font-display text-xs italic text-ink leading-snug">
                       “{card.quote}”
                     </p>
                   </blockquote>
 
-                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-ink-mute">
+                  <p className="mt-2 line-clamp-2 text-[11px] leading-snug text-ink-mute">
                     {card.description}
                   </p>
                 </div>
@@ -440,7 +408,7 @@ export function LeadershipSection() {
           </div>
 
           {/* Mobile bottom controls: back / forward, dots, counter */}
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-stone-line pt-4">
+          <div className="mt-3 flex items-center justify-between gap-3 border-t border-stone-line pt-3">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -451,9 +419,9 @@ export function LeadershipSection() {
                   );
                 }}
                 aria-label="Previous leadership card"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-line bg-white text-royal-800 shadow-xs transition-all active:bg-royal-700 active:text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-line bg-white text-royal-800 shadow-xs transition-all active:bg-royal-700 active:text-white"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
@@ -462,9 +430,9 @@ export function LeadershipSection() {
                   scrollToCard((activeIndex + 1) % leadershipCards.length);
                 }}
                 aria-label="Next leadership card"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-line bg-white text-royal-800 shadow-xs transition-all active:bg-royal-700 active:text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-line bg-white text-royal-800 shadow-xs transition-all active:bg-royal-700 active:text-white"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
 

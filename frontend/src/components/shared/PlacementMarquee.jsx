@@ -6,7 +6,7 @@ const EASE_OUT = [0.23, 1, 0.32, 1];
 /* Gap between items that arrive together. */
 const STEP = 0.05;
 /* Seconds per card for one pass, so both rows drift at the same speed. */
-const PACE = 5.5;
+const PACE = 3.4;
 
 /** One placed student: portrait with the package on it, then who and where. */
 function StudentCard({ s, hidden, dark }) {

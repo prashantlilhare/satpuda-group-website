@@ -11,7 +11,7 @@ import { Eyebrow } from "../ui/Primitives";
 import { milestones } from "../../data/institutions";
 
 /** Marker diameter in px; the rail runs through its centre. */
-const MARKER = 44;
+const MARKER = 38;
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -77,7 +77,7 @@ function StepCounter({ value, total }) {
 
 function Milestone({ m, reached, current, markerRef }) {
   return (
-    <li className="group relative flex gap-5 pb-9 last:pb-0">
+    <li className="group relative flex gap-4 pb-5 last:pb-0">
       {/* marker: the milestone photo, hidden until the trigger line reaches it */}
       <span
         ref={markerRef}
@@ -139,13 +139,13 @@ function Milestone({ m, reached, current, markerRef }) {
         transition={{ duration: 0.55, ease: EASE }}
         style={{ pointerEvents: reached ? "auto" : "none" }}
       >
-        <p className="font-display text-[0.875rem] font-semibold tabular-nums tracking-[0.04em] text-ember-300">
+        <p className="font-display text-[0.8125rem] font-semibold tabular-nums tracking-[0.04em] text-ember-300">
           {m.year}
         </p>
-        <h3 className="mt-1 font-display text-[1.125rem] font-semibold tracking-[-0.015em] text-white transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-1 sm:text-[1.1875rem]">
+        <h3 className="mt-0.5 font-display text-[1rem] font-semibold tracking-[-0.015em] text-white transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-1 sm:text-[1.0625rem]">
           {m.title}
         </h3>
-        <p className="mt-1.5 max-w-prose text-[0.9rem] leading-[1.65] text-white/62">{m.body}</p>
+        <p className="mt-1 max-w-prose text-[0.8125rem] leading-snug text-white/65">{m.body}</p>
       </motion.div>
     </li>
   );
@@ -175,7 +175,7 @@ export function GrowthTimeline() {
     offsets.forEach((o, i) => {
       if (line >= o) idx = i;
     });
-    setReached(idx);
+    setReached((current) => (current === idx ? current : idx));
   };
 
   useMotionValueEvent(scrollY, "change", update);
@@ -191,7 +191,7 @@ export function GrowthTimeline() {
         <StepCounter value={Math.max(1, reached + 1)} total={milestones.length} />
       </div>
 
-      <div ref={listRef} className="relative mt-8">
+      <div ref={listRef} className="relative mt-5">
         {/* base rail, marker centre to marker centre */}
         <span
           aria-hidden="true"

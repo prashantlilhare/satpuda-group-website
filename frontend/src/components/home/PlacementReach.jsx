@@ -35,7 +35,7 @@ function CampusBars() {
   }, [active, held, still, onScreen, seen]);
 
   return (
-    <ul ref={ref} className="space-y-6" onMouseLeave={() => setHeld(false)}>
+    <ul ref={ref} className="space-y-3.5" onMouseLeave={() => setHeld(false)}>
       {placementDrives.byCampus.map((c, i) => {
         const on = i === active;
         return (
@@ -111,7 +111,7 @@ function RecruiterMarquee() {
       role="group"
       aria-label="Companies that have recruited from Satpuda"
     >
-      <ul className="recruit-track" style={{ "--recruit-duration": `${groupRecruiters.length * 2.6}s` }}>
+      <ul className="recruit-track" style={{ "--recruit-duration": `${groupRecruiters.length * 1.9}s` }}>
         {groupRecruiters.map((r) => tile(r, false))}
         {groupRecruiters.map((r) => tile(r, true))}
       </ul>
@@ -123,24 +123,23 @@ export function PlacementReach() {
   return (
     <section aria-labelledby="reach-title" className="section overflow-x-clip bg-paper">
       <div className="shell">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
           {/* ---------- the headline figure ---------- */}
           <div>
             <Reveal>
               <Eyebrow>Placements across the group</Eyebrow>
             </Reveal>
-            <h2 id="reach-title" className="mt-5">
-              <span className="block font-display text-[clamp(3.25rem,8vw,5.5rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums text-royal-800">
+            <h2 id="reach-title" className="mt-3">
+              <span className="block font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums text-royal-800">
                 <Odometer value={fmt(placementDrives.total)} />
               </span>
-              <SplitText as="span" className="t-h3 mt-3 block text-ink">
-                campus placements in the last four years.
+              <SplitText as="span" className="t-h3 mt-2.5 block text-ink">
+                campus placements in four years.
               </SplitText>
             </h2>
             <Reveal delay={stagger(2)}>
-              <p className="t-lead mt-6 max-w-lg">
-                Recruitment drives held on Satpuda campuses for ITI, polytechnic and engineering
-                students — with a {placementDrives.rate}% placement record across the group.
+              <p className="t-lead mt-3 max-w-lg">
+                Recruitment drives across Satpuda campuses with a {placementDrives.rate}% placement record.
               </p>
             </Reveal>
           </div>
@@ -152,7 +151,7 @@ export function PlacementReach() {
                 Placements by campus
               </p>
             </Reveal>
-            <div className="mt-6">
+            <div className="mt-4">
               <CampusBars />
             </div>
           </div>
@@ -168,7 +167,7 @@ export function PlacementReach() {
             </p>
           </Reveal>
         </div>
-        <div className="mt-6">
+        <div className="mt-4">
           <RecruiterMarquee />
         </div>
       </div>

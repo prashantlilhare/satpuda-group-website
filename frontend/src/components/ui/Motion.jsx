@@ -54,7 +54,7 @@ export function BackToTop() {
           aria-label="Back to top"
           onClick={() => {
             const lenis = getLenis();
-            if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+            if (lenis) lenis.scrollTo(0, { duration: 0.65 });
             else window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="group fixed bottom-5 right-5 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-royal-700 text-white shadow-[0_14px_30px_-12px_rgba(20,34,68,0.7)] print:hidden sm:bottom-7 sm:right-7"

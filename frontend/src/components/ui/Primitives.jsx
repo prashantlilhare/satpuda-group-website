@@ -9,8 +9,24 @@ import { Magnetic } from "./Motion";
 /* Reveal — scroll-triggered entrance                                  */
 /* ------------------------------------------------------------------ */
 
-export function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
-  const [ref, visible] = useReveal();
+export function Reveal({
+  as: Tag = "div",
+  delay = 0,
+  immediate = false,
+  className = "",
+  children,
+  ...rest
+}) {
+  const [ref, inView] = useReveal();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (!immediate) return;
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, [immediate]);
+
+  const visible = immediate ? mounted || inView : inView;
   return (
     <Tag
       ref={ref}
@@ -40,8 +56,23 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", children, .
  * Plain text only; anything else is rendered untouched. Reduced motion shows
  * the finished heading with no movement at all.
  */
-export function SplitText({ as: Tag = "span", children, className = "", delay = 0 }) {
-  const [ref, visible] = useReveal({ threshold: 0.2 });
+export function SplitText({
+  as: Tag = "span",
+  children,
+  className = "",
+  delay = 0,
+  immediate = false,
+}) {
+  const [ref, inView] = useReveal({ threshold: 0.2 });
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (!immediate) return;
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, [immediate]);
+
+  const visible = immediate ? mounted || inView : inView;
 
   if (typeof children !== "string") {
     return <Tag className={className}>{children}</Tag>;
@@ -217,12 +248,12 @@ export function SectionHeading({
           <Eyebrow className={centred ? "justify-center" : ""}>{eyebrow}</Eyebrow>
         </Reveal>
       )}
-      <SplitText as={Tag} delay={90} className="t-h2 mt-5 block text-ink">
+      <SplitText as={Tag} delay={90} className="t-h2 mt-3 block text-ink">
         {title}
       </SplitText>
       {lead && (
         <Reveal delay={stagger(2)}>
-          <p className="t-lead mt-6">{lead}</p>
+          <p className="t-lead mt-3">{lead}</p>
         </Reveal>
       )}
       {children}

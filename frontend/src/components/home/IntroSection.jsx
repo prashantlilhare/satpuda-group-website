@@ -13,7 +13,7 @@ export function IntroSection() {
   return (
     <section className="section bg-paper pb-0">
       <div className="shell">
-        <div className="grid gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20 xl:gap-28">
+        <div className="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 xl:gap-20">
           {/* ---------- copy ---------- */}
           <div className="lg:pt-6">
             <Reveal>
@@ -21,46 +21,41 @@ export function IntroSection() {
             </Reveal>
 
             <Reveal delay={stagger(1)}>
-              <SplitText as="h2" className="t-h2 mt-5 block text-ink">
-                Four institutions, one campus, and a single idea about what
-                education is for.
+              <SplitText as="h2" className="t-h2 mt-3 block text-ink">
+                Four institutions, one campus.
               </SplitText>
             </Reveal>
 
             <Reveal delay={stagger(2)}>
-              <ReadMore lines={7} className="mt-6">
-              <div className="space-y-5 text-[1.0625rem] leading-[1.75] text-ink-soft">
+              <ReadMore lines={6} className="mt-4">
+              <div className="space-y-4 text-[0.9375rem] leading-[1.65] text-ink-soft sm:text-[1rem]">
                 <p>
-                  Satpuda Group is a family of institutions in Balaghat, Madhya Pradesh, run by{" "}
-                  <strong className="font-semibold text-ink">{site.trust}</strong>. It began in
-                  1999 with an industrial training institute, on the conviction that a student
-                  here should not have to leave the district to get a qualification that opens
-                  real doors.
+                  Run by <strong className="font-semibold text-ink">{site.trust}</strong>, Satpuda
+                  Group began in Balaghat in 1999 with an ITI so students would not have to leave
+                  the district for career-ready training.
                 </p>
                 <p>
-                  A school followed in 2009, and the Satpuda campus at Manjhapur now also carries
-                  AICTE-approved degree and diploma engineering affiliated to RGPV Bhopal, along
-                  with teacher education programmes. A student can enter in Class 1 and leave with
-                  a B.Tech — or arrive after Class 10 and leave with a trade certificate and a job.
+                  Today the Manjhapur campus spans CBSE schooling (est. 2009), AICTE/RGPV
+                  engineering &amp; polytechnic, and teacher education — from Class 1 to a B.Tech or
+                  trade certificate.
                 </p>
               </div>
               </ReadMore>
             </Reveal>
 
             <Reveal delay={stagger(3)}>
-              <div className="mt-10 border-l-2 border-ember-500 pl-6">
-                <p className="motto text-[1.375rem] leading-snug text-royal-700 sm:text-[1.625rem]">
+              <div className="mt-6 border-l-2 border-ember-500 pl-5">
+                <p className="motto text-[1.25rem] leading-snug text-royal-700 sm:text-[1.45rem]">
                   {site.motto}
                 </p>
-                <p className="mt-2.5 text-sm text-ink-mute">
-                  <em>{site.mottoTranslit}</em> — “{site.mottoMeaning}”. The line on our emblem,
-                  and the standard we measure ourselves against.
+                <p className="mt-1.5 text-sm text-ink-mute">
+                  <em>{site.mottoTranslit}</em> — “{site.mottoMeaning}”.
                 </p>
               </div>
             </Reveal>
 
             <Reveal delay={stagger(4)}>
-              <p className="mt-9">
+              <p className="mt-6">
                 <TextLink to="/about">Read the full story of the group</TextLink>
               </p>
             </Reveal>
@@ -121,7 +116,7 @@ export function IntroSection() {
       <div
         ref={tickerRef}
         data-paused={!tickerOnScreen || undefined}
-        className="section-body overflow-hidden border-y border-stone-line py-5"
+        className="section-body overflow-hidden border-y border-stone-line py-3.5"
       >
         <div className="marquee-track flex w-max items-center gap-10 sm:gap-14">
           {[...values, ...values].map((v, i) => (

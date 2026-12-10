@@ -101,15 +101,15 @@ function useActiveRow(count) {
  */
 function LateralEntry() {
   return (
-    <div className="border-t border-stone-line py-8 sm:py-9">
+    <div className="border-t border-stone-line py-5 sm:py-6">
       <p className="text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-ember-600">
         Lateral entry · save a year
       </p>
-      <h3 className="mt-2.5 font-display text-[1.5rem] font-semibold tracking-[-0.022em] text-ink sm:text-[1.75rem]">
+      <h3 className="mt-1.5 font-display text-[1.25rem] font-semibold tracking-[-0.022em] text-ink sm:text-[1.5rem]">
         Already hold an ITI, diploma or B.Sc?
       </h3>
 
-      <ol className="mt-7 space-y-4">
+      <ol className="mt-4 space-y-3">
         {lateralEntry.routes.map((r, i) => (
           <Reveal as="li" key={r.to} delay={stagger(i + 1)}>
             <div className="lateral-route group grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-0">
@@ -156,18 +156,16 @@ export function ProgramsSection() {
   return (
     <section className="section bg-paper">
       <div className="shell">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
           <div className="lg:sticky-aside">
             <SectionHeading
               eyebrow="Academic programmes"
-              title="What you can study here."
-              lead="CBSE schooling from Nursery to Class XII, degree and diploma engineering, NCVT trade certification and teacher education — all on the Satpuda campus at Manjhapur."
+              title="What you can study."
+              lead="CBSE schooling, B.Tech, Polytechnic diploma, NCVT ITI trades and D.Ed / B.Ed on one campus."
             />
             <Reveal delay={stagger(3)}>
-              <p className="mt-8 text-sm leading-relaxed text-ink-mute">
-                Programme durations and eligibility follow CBSE, AICTE, RGPV and NCVT norms. For the
-                current session's intake, fees and admission dates, please contact the institution
-                directly.
+              <p className="mt-4 text-sm leading-relaxed text-ink-mute">
+                Programmes follow CBSE, AICTE, RGPV and NCVT norms. Contact us for session intake and fees.
               </p>
             </Reveal>
           </div>
@@ -179,7 +177,7 @@ export function ProgramsSection() {
                   ref={registerRow(i)}
                   to={family.to}
                   data-active={i === activeRow}
-                  className="group relative block border-t border-stone-line py-8 transition-colors duration-400 hover:border-royal-600 sm:py-9"
+                  className="group relative block border-t border-stone-line py-5 transition-colors duration-400 hover:border-royal-600 sm:py-6"
                 >
                   {/* Draws over the row's own top rule while it is the row
                       being read — the same left-anchored accent the nav uses
@@ -194,15 +192,15 @@ export function ProgramsSection() {
                       <span className="font-display text-xs font-semibold tabular-nums text-ink-mute transition-colors duration-300 group-hover:text-ember-600 group-data-[active=true]:text-ember-600">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="mt-2.5 font-display text-[1.5rem] font-semibold tracking-[-0.022em] text-ink transition-colors duration-300 group-hover:text-royal-700 group-data-[active=true]:text-royal-700 sm:text-[1.75rem]">
+                      <h3 className="mt-1.5 font-display text-[1.25rem] font-semibold tracking-[-0.022em] text-ink transition-colors duration-300 group-hover:text-royal-700 group-data-[active=true]:text-royal-700 sm:text-[1.45rem]">
                         {family.label}
                       </h3>
-                      <p className="mt-2 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-ember-600">
+                      <p className="mt-1 text-[0.75rem] font-medium uppercase tracking-[0.1em] text-ember-600">
                         {family.meta}
                       </p>
                     </div>
 
-                    <span className="mt-6 flex h-11 w-11 shrink-0 items-center justify-center border border-stone-line text-ink-mute transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-royal-600 group-hover:bg-royal-600 group-hover:text-white group-data-[active=true]:border-royal-300 group-data-[active=true]:text-royal-700">
+                    <span className="mt-4 flex h-9 w-9 shrink-0 items-center justify-center border border-stone-line text-ink-mute transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-royal-600 group-hover:bg-royal-600 group-hover:text-white group-data-[active=true]:border-royal-300 group-data-[active=true]:text-royal-700">
                       <ArrowRight
                         aria-hidden="true"
                         className="h-4 w-4 transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-data-[active=true]:translate-x-0.5"
@@ -210,7 +208,7 @@ export function ProgramsSection() {
                     </span>
                   </div>
 
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <ul className="mt-3.5 flex flex-wrap gap-1.5">
                     {family.items.map((item, j) => (
                       <li
                         key={item}
@@ -228,7 +226,7 @@ export function ProgramsSection() {
             <LateralEntry />
 
             <Reveal delay={stagger(5)}>
-              <div className="border-t border-stone-line pt-8">
+              <div className="border-t border-stone-line pt-5">
                 <TextLink to="/contact">Ask about admissions for this session</TextLink>
               </div>
             </Reveal>

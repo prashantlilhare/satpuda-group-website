@@ -115,7 +115,7 @@ export function WhySection() {
       <div className="shell">
         <SectionHeading
           eyebrow="Why Satpuda Group"
-          title="A campus built around learning, practice and growth."
+          title="Learning, practice and growth."
         />
       </div>
 

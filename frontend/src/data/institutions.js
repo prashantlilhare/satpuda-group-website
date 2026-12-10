@@ -69,7 +69,7 @@ export const institutions = [
       "Accredited by QCI, New Delhi",
     ],
     highlights: ["Electrician", "Fitter", "Mechanic Diesel", "COPA"],
-    websites: [{ label: "Visit the Satpuda ITI website", href: "https://satpuda-iti.vercel.app/" }],
+    websites: [{ label: "Visit the Satpuda ITI website", href: "https://satpudaiti.com/" }],
     featured: false,
   },
   {
@@ -111,14 +111,14 @@ export const milestones = [
   {
     year: "1999",
     title: "Satpuda ITI, Garra",
-    body: "Maharana Pratap Shikshan Samiti opens its first institution — an industrial training institute bringing NCVT trade certification to Balaghat.",
+    body: "First institution — NCVT-certified industrial training in Balaghat.",
     image: imgItiSmall,
     imageAlt: "Trainees on the Satpuda ITI workshop floor",
   },
   {
     year: "2006",
-    title: "D.Ed — teacher education begins",
-    body: "The group starts preparing teachers, with a D.Ed programme for the foundational and primary years — pedagogy, child development and classroom practice.",
+    title: "D.Ed — teacher education",
+    body: "D.Ed programme launched for primary teaching and classroom practice.",
     image: dedShots.faculty.src,
     imageSrcSet: dedShots.faculty.srcSet,
     imageAlt: dedShots.faculty.alt,
@@ -126,7 +126,7 @@ export const milestones = [
   {
     year: "2009",
     title: "B.Ed",
-    body: "Teacher education extends to graduates, with a B.Ed programme preparing teachers for secondary and senior secondary classrooms.",
+    body: "Graduate teacher training for secondary and senior secondary schools.",
     image: dedShots.teaching.src,
     imageSrcSet: dedShots.teaching.srcSet,
     imageAlt: dedShots.teaching.alt,
@@ -134,7 +134,7 @@ export const milestones = [
   {
     year: "2009",
     title: "Satpuda Valley Public School",
-    body: "The same year, a CBSE-affiliated, co-educational school joins the group — and gives its trainee teachers real classrooms on their own campus.",
+    body: "CBSE-affiliated co-ed school on campus — also a practice school for trainees.",
     image: schoolShots.assemblyLines.src,
     imageSrcSet: schoolShots.assemblyLines.srcSet,
     imageAlt: schoolShots.assemblyLines.alt,
@@ -142,13 +142,13 @@ export const milestones = [
   {
     year: "2017",
     title: "Polytechnic",
-    body: "Three-year diploma engineering arrives, approved by the Directorate of Technical Education, Madhya Pradesh — a technical route open straight after Class 10.",
+    body: "DTE-approved 3-year engineering diplomas after Class 10.",
     ...milestonePhoto("0037", "The electrical engineering laboratory in use"),
   },
   {
     year: "2022",
     title: "Engineering college",
-    body: "The Manjhapur campus adds AICTE-approved B.Tech degrees, affiliated to RGPV Bhopal, across five engineering disciplines.",
+    body: "AICTE-approved, RGPV-affiliated B.Tech across five disciplines.",
     image: imgEngineeringSmall,
     imageAlt: "The Satpuda College of Engineering & Polytechnic building",
   },
